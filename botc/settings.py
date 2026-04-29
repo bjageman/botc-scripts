@@ -137,7 +137,7 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "BotC Scripts API",
-    "DESCRIPTION": "API for the www.botcscripts.com",
+    "DESCRIPTION": "API for the www.scripts.phillybotc.com",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }

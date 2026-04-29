@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import include, path, re_path
 from rest_framework import routers
 from allauth.account.views import login, logout
@@ -6,9 +8,11 @@ from importlib import import_module
 from scripts import api_views, views, viewsets, worldcup
 from django.views.generic.base import TemplateView
 
+
 # Routers provide an easy way of automatically determining the URL conf.
 router = routers.DefaultRouter()
 router.register(r"scripts", viewsets.ScriptViewSet)
+
 
 translation_detail = viewsets.TranslationViewSet.as_view({"get": "retrieve", "put": "update", "post": "create"})
 translate = viewsets.TranslateScriptViewSet.as_view({"get": "retrieve"})
@@ -117,8 +121,10 @@ urlpatterns = [
     re_path(r"^signup/$", login, name="account_signup"),
 ]
 
+
 provider_urlpatterns = []
 provider_classes = providers.registry.get_class_list()
+
 
 for provider_class in provider_classes:
     try:
@@ -128,4 +134,8 @@ for provider_class in provider_classes:
     prov_urlpatterns = getattr(prov_mod, "urlpatterns", None)
     if prov_urlpatterns:
         provider_urlpatterns += prov_urlpatterns
+
 urlpatterns += provider_urlpatterns
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,50 @@
+services:
+  botc:
+    build: .
+    container_name: botc-scripts
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - 8111:8000
+    environment:
+      VIRTUAL_HOST: scripts.${DOMAIN}
+      LETSENCRYPT_HOST: scripts.${DOMAIN}
+      LETSENCRYPT_EMAIL: ${EMAIL}
+      VIRTUAL_PORT: 8000
+      POSTGRES_HOST: botc-scripts-db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      SECRET_KEY: ${SECRET_KEY}
+    volumes:
+      - ./media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "uv run python manage.py migrate &&
+             uv run python manage.py collectstatic --noinput &&
+             uv run python manage.py runserver 0.0.0.0:8000"
+  db:
+    image: postgres:16
+    container_name: botc-scripts-db
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+networks:
+  default:
+    name: nginx-proxy
+    external: true

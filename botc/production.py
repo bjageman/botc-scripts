@@ -7,9 +7,8 @@ from .settings import * # noqa
 ALLOWED_HOSTS = os.environ.get("DJANGO_HOST", None).split(" ")
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://botcscripts.com",
-    "https://botc-scripts.azurewebsites.net",
-    "https://www.botcscripts.com",
+    "https://scripts.phillybotc.com",
+    "https://www.scripts.phillybotc.com",
 ]
 
 SECRET_KEY = os.environ.get("SECRET_KEY")
@@ -34,7 +33,6 @@ DATABASES = {
         "PASSWORD": os.environ.get("DBPASS"),
     }
 }
-
 
 AZURE_ACCOUNT_NAME = os.environ.get("AZURE_ACCOUNT_NAME", "botcscripts")
 AZURE_CUSTOM_DOMAIN = os.environ.get("AZURE_CDN_DOMAIN")
@@ -67,7 +65,7 @@ SOCIALACCOUNT_PROVIDERS = {
         ],
         "AUTH_PARAMS": {
             "access_type": "online",
-            "redirect_uri": "https://www.botcscripts.com/google/login/callback/",
+            "redirect_uri": "https://scripts.phillybotc.com/google/login/callback/",
         },
         "APP": {
             "client_id": os.getenv("GOOGLE_OAUTH2_CLIENT_ID", None),
@@ -81,7 +79,7 @@ SOCIALACCOUNT_PROVIDERS = {
             "identify",
         ],
         "AUTH_PARAMS": {
-            "redirect_uri": "https://www.botcscripts.com/discord/login/callback/",
+            "redirect_uri": "https://scripts.phillybotc.com/discord/login/callback/",
         },
         "APP": {
             "client_id": os.getenv("DISCORD_OAUTH2_CLIENT_ID", None),
